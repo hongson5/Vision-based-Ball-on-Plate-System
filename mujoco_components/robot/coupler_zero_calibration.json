@@ -1,0 +1,762 @@
+{
+  "method": "Raw binary STL triangle surfaces, original XML geom poses, MuJoCo rigid kinematics only. Median-split AABB BVH; triangle separating-axis tests with coplanar axes; tolerance 1e-10 m; zero-area facets ignored. Integer-degree downward scan then 20 bisections. Contact point from triangle edge-plane intersections 1e-5 degrees past onset.",
+  "angle_convention": "Physical CAD hinge delta from original geometry pose, negative downward. Current joint ref is handled via qpos=qpos0+delta; these CAD deltas are independent of ref.",
+  "contacts": [
+    {
+      "joint": "coupler1",
+      "body": "coupler",
+      "moving_geom": "coupler_coupler_collision",
+      "base_geom": "part_1_solid1__solid1__2_collision",
+      "cad_degrees": -28.361652374267578,
+      "cad_radians": -0.4950042152370363,
+      "clear_degrees": -28.36165142059326,
+      "contact_base_frame_m": [
+        0.07664515580184586,
+        -0.05615536430384138,
+        -0.046025210099155646
+      ],
+      "contact_world_m": [
+        0.05782208058745991,
+        -0.07544104108992693,
+        -0.045950855579227665
+      ]
+    },
+    {
+      "joint": "coupler2",
+      "body": "coupler_2",
+      "moving_geom": "coupler_2_coupler_collision",
+      "base_geom": "part_1_solid1__solid1__2_collision",
+      "cad_degrees": -28.388769149780273,
+      "cad_radians": -0.495477492252257,
+      "clear_degrees": -28.388768196105957,
+      "contact_base_frame_m": [
+        -0.05453304804390475,
+        -0.09281728546065911,
+        -0.046025210224199406
+      ],
+      "contact_world_m": [
+        -0.07837411431335305,
+        -0.07388882112290196,
+        -0.045882045552605034
+      ]
+    },
+    {
+      "joint": "coupler3",
+      "body": "coupler_3",
+      "moving_geom": "coupler_3_coupler_collision",
+      "base_geom": "part_1_solid1__solid1__2_collision",
+      "cad_degrees": -28.326266288757324,
+      "cad_radians": -0.49438661153549013,
+      "clear_degrees": -28.326265335083008,
+      "contact_base_frame_m": [
+        -0.020184911107213967,
+        0.03865078372254573,
+        -0.04602521049897569
+      ],
+      "contact_world_m": [
+        -0.008573726694903484,
+        0.04269382959192511,
+        -0.04607995058140706
+      ]
+    }
+  ],
+  "limitations": [
+    "One-degree sampling cannot mathematically exclude arbitrarily narrow transient intersections between samples; bracket refinement only resolves detected first event.",
+    "STL tessellation and CAD placement precision limit physical accuracy; reported microdegree brackets are numerical, not manufacturing accuracy.",
+    "Surface intersection is not volume-containment detection; zero CAD pose actual base surfaces nonintersecting, but own motor shaft/hub has preexisting surface overlap.",
+    "Own-motor pair initial overlap excluded; separate all-motor arm-only check at 0 through -30 degrees integer steps found no intersection on triangles extending beyond 12 mm pivot radius.",
+    "Welded duplicate couplers 4 and 5 were not independently swept; rigid equivalents are represented by directly actuated coupler meshes. No dynamics or equality solving needed for these base-relative geometries."
+  ],
+  "checks": {
+    "fixed_geoms": "All six collision geoms on part_1: three motor meshes plus part_1, solid1__solid1, solid1__solid1__2",
+    "moving_geoms": "coupler mesh plus distal bearing for each direct hinge",
+    "bearing_result": "No actual surface intersections with any six fixed geoms at integer angles 0 through -36 degrees.",
+    "later_part_1_degrees": [
+      -34.68632221221924,
+      -34.7165002822876,
+      -34.653995513916016
+    ],
+    "convex_artifacts": "part_1 convex hull overlaps couplers at q0 though actual triangle surfaces do not; yellow hull overlaps near -16..-17 degrees but raw surfaces first meet near -28.3 degrees.",
+    "initial_overlap": "Own motor shaft/hub only; representative intersecting coupler triangle centroids radial range about 2.1 to 4.2 mm at q0."
+  },
+  "mesh_sha256": {
+    "part_1.stl": "27abbd6b3829ca700750f3400c61da8f0442e18285fc9babbc5eed71fe2c750d",
+    "part_2.stl": "d5b13ab8d1f58134e3f0b444be209cb8f4716517d23d19f106d40fafa38424f1",
+    "solid1__solid1.stl": "a02ba822f5d5b69570d5cfdb5ec79615da44763523d0a25926738639618466c8",
+    "part_1__2.stl": "1d8d23eb19319898ed0e3f6a1a699225e1365b791a50b14fe142abef35159ed8",
+    "17hs19_2004s1.stl": "a6a3dd345ee1edc8ffaa8373954e56e078fdd5fc159924bb11751e4c41b1f2fb",
+    "solid1.stl": "ac5b97fbf5fb8cf06602bd8a55937a92281e81da437914fe58eb0e37d9aff5c6",
+    "part_7.stl": "cb232ff9c7bb8df0c6af8b93a2fd57d61ab5295108fd07785a47f50efe32216d",
+    "coupler.stl": "0f884b6fa4de52159be60728544d725c37175d82a1c043d98f550efff9590b45",
+    "part_8.stl": "bf5a526e16903da65c167eed12621b28a95fbc7e9a6319b62ea19225cb1d3803",
+    "solid1__solid1__2.stl": "b914cdcfae778bd8b5135a9c2c236cfe3c0f531e3d1c35fe5cd2e31b54762040",
+    "4668k286_permanently_lubricated_stainless_steel_ball_bearing.stl": "80cef77cc304ad8215228a6c6bec2eb869ad12ae77ac12d691474c13767a3cf9",
+    "solid1__2.stl": "601e50ece1d0e6fae038e5f070b2c3334ee0ad5b6fd3483c8c22274b9bb0a643",
+    "solid1__3.stl": "5165fbcd80ac3618c3a0dc20e07c63182216ca394ebd24b129dc604dbadc3895"
+  },
+  "raw_audit": [
+    {
+      "joint": "coupler1",
+      "moving": "coupler_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "initial_surface_intersections_excluded": []
+    },
+    {
+      "joint": "coupler1",
+      "moving": "coupler_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_17hs19_2004s1_collision",
+        "part_1_solid1__solid1_collision",
+        "part_1_part_1_collision",
+        "part_1_solid1__solid1__2_collision",
+        "part_1_17hs19_2004s1_collision_2",
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    },
+    {
+      "joint": "coupler1",
+      "moving": "coupler_coupler_collision",
+      "initial_surface_intersections_excluded": [
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    },
+    {
+      "joint": "coupler1",
+      "moving": "coupler_coupler_collision",
+      "base": "part_1_solid1__solid1__2_collision",
+      "clear_deg": -28.36165142059326,
+      "intersect_deg": -28.361652374267578,
+      "q_rad": -0.4950042152370363,
+      "base_frame_contact_points": [
+        [
+          0.07664515580184586,
+          -0.05615536430384138,
+          -0.046025210099155646
+        ],
+        [
+          0.07664505433625528,
+          -0.05615582198486577,
+          -0.046025201662969584
+        ],
+        [
+          0.07664514765908431,
+          -0.056155362121981335,
+          -0.046025201662969584
+        ],
+        [
+          0.07664505433625528,
+          -0.05615582198486577,
+          -0.046025201662969584
+        ],
+        [
+          0.07664515580184586,
+          -0.05615536430384138,
+          -0.046025210099155646
+        ],
+        [
+          0.07664519763045893,
+          -0.05615517562744018,
+          -0.046025201662969584
+        ],
+        [
+          0.07664514765908431,
+          -0.056155362121981335,
+          -0.046025201662969584
+        ],
+        [
+          0.07664519763045893,
+          -0.05615517562744018,
+          -0.046025201662969584
+        ]
+      ],
+      "world_contact_points": [
+        [
+          0.05782208058745991,
+          -0.07544104108992693,
+          -0.045950855579227665
+        ],
+        [
+          0.05782185498091488,
+          -0.07544145201183068,
+          -0.04595084645611191
+        ],
+        [
+          0.05782207338629365,
+          -0.07544103670274294,
+          -0.04595084714535931
+        ],
+        [
+          0.05782185498091488,
+          -0.07544145201183068,
+          -0.04595084645611191
+        ],
+        [
+          0.05782208058745991,
+          -0.07544104108992693,
+          -0.045950855579227665
+        ],
+        [
+          0.05782217359868332,
+          -0.07544087167319945,
+          -0.04595084742623752
+        ],
+        [
+          0.05782207338629365,
+          -0.07544103670274294,
+          -0.04595084714535931
+        ],
+        [
+          0.05782217359868332,
+          -0.07544087167319945,
+          -0.04595084742623752
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler1",
+      "moving": "coupler_coupler_collision",
+      "base": "part_1_part_1_collision",
+      "clear_deg": -34.68632125854492,
+      "intersect_deg": -34.68632221221924,
+      "q_rad": -0.605390528010869,
+      "base_frame_contact_points": [
+        [
+          0.0712782290301246,
+          -0.054717291604078434,
+          -0.046342741407604145
+        ],
+        [
+          0.07127827575579054,
+          -0.054717080838767716,
+          -0.0463427348903656
+        ],
+        [
+          0.0712782290301246,
+          -0.054717291604078434,
+          -0.04634274140760415
+        ],
+        [
+          0.07127816732351791,
+          -0.05471756994387023,
+          -0.0463427348903656
+        ],
+        [
+          0.07127821993411441,
+          -0.05471728916679459,
+          -0.0463427348903656
+        ],
+        [
+          0.07127827575579054,
+          -0.054717080838767716,
+          -0.0463427348903656
+        ],
+        [
+          0.07127821993411441,
+          -0.054717289166794594,
+          -0.0463427348903656
+        ],
+        [
+          0.07127816732351791,
+          -0.05471756994387024,
+          -0.0463427348903656
+        ]
+      ],
+      "world_contact_points": [
+        [
+          0.05307270057061834,
+          -0.07255757491757726,
+          -0.04626990805642873
+        ],
+        [
+          0.05307280446947912,
+          -0.0725573856707698,
+          -0.04626990185553751
+        ],
+        [
+          0.05307270057061834,
+          -0.07255757491757726,
+          -0.046269908056428735
+        ],
+        [
+          0.053072563368123424,
+          -0.07255782481875901,
+          -0.04626990112143378
+        ],
+        [
+          0.053072692524918814,
+          -0.07255757002082615,
+          -0.04626990154177603
+        ],
+        [
+          0.05307280446947912,
+          -0.0725573856707698,
+          -0.04626990185553751
+        ],
+        [
+          0.053072692524918814,
+          -0.07255757002082616,
+          -0.04626990154177603
+        ],
+        [
+          0.053072563368123424,
+          -0.07255782481875903,
+          -0.04626990112143378
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler1",
+      "moving": "coupler_coupler_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_17hs19_2004s1_collision",
+        "part_1_solid1__solid1_collision",
+        "part_1_17hs19_2004s1_collision_2"
+      ]
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "initial_surface_intersections_excluded": []
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_17hs19_2004s1_collision",
+        "part_1_solid1__solid1_collision",
+        "part_1_part_1_collision",
+        "part_1_solid1__solid1__2_collision",
+        "part_1_17hs19_2004s1_collision_2",
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_coupler_collision",
+      "initial_surface_intersections_excluded": [
+        "part_1_17hs19_2004s1_collision"
+      ]
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_coupler_collision",
+      "base": "part_1_solid1__solid1__2_collision",
+      "clear_deg": -28.388768196105957,
+      "intersect_deg": -28.388769149780273,
+      "q_rad": -0.495477492252257,
+      "base_frame_contact_points": [
+        [
+          -0.05453304804390475,
+          -0.09281728546065911,
+          -0.046025210224199406
+        ],
+        [
+          -0.05453339848079136,
+          -0.0928169643444268,
+          -0.046025201662969584
+        ],
+        [
+          -0.05453304198714253,
+          -0.09281727940388323,
+          -0.046025201662969584
+        ],
+        [
+          -0.05453339848079135,
+          -0.09281696434442681,
+          -0.046025201662969584
+        ],
+        [
+          -0.05453304804390475,
+          -0.09281728546065911,
+          -0.046025210224199406
+        ],
+        [
+          -0.05453290326711937,
+          -0.0928174181241361,
+          -0.046025201662969584
+        ],
+        [
+          -0.05453304198714253,
+          -0.09281727940388323,
+          -0.046025201662969584
+        ],
+        [
+          -0.05453290326711937,
+          -0.0928174181241361,
+          -0.046025201662969584
+        ]
+      ],
+      "world_contact_points": [
+        [
+          -0.07837411431335305,
+          -0.07388882112290196,
+          -0.045882045552605034
+        ],
+        [
+          -0.07837436076299673,
+          -0.07388841468536159,
+          -0.04588203742612211
+        ],
+        [
+          -0.07837410679797022,
+          -0.07388881699341189,
+          -0.04588203700100333
+        ],
+        [
+          -0.07837436076299673,
+          -0.07388841468536161,
+          -0.04588203742612211
+        ],
+        [
+          -0.07837411431335305,
+          -0.07388882112290196,
+          -0.045882045552605034
+        ],
+        [
+          -0.07837401249074968,
+          -0.07388898901860112,
+          -0.04588203681178049
+        ],
+        [
+          -0.07837410679797022,
+          -0.07388881699341189,
+          -0.04588203700100333
+        ],
+        [
+          -0.07837401249074968,
+          -0.07388898901860112,
+          -0.04588203681178049
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_coupler_collision",
+      "base": "part_1_part_1_collision",
+      "clear_deg": -34.71649932861328,
+      "intersect_deg": -34.7165002822876,
+      "q_rad": -0.6059172346954594,
+      "base_frame_contact_points": [
+        [
+          -0.050604185991117906,
+          -0.08888842266526115,
+          -0.04634274134204798
+        ],
+        [
+          -0.05060439393012241,
+          -0.08888823212419668,
+          -0.0463427348903656
+        ],
+        [
+          -0.050604179391381364,
+          -0.08888841606551369,
+          -0.0463427348903656
+        ],
+        [
+          -0.05060439393012243,
+          -0.08888823212419666,
+          -0.0463427348903656
+        ],
+        [
+          -0.050604185991117906,
+          -0.08888842266526115,
+          -0.04634274134204798
+        ],
+        [
+          -0.05060402823634433,
+          -0.08888856722093293,
+          -0.0463427348903656
+        ],
+        [
+          -0.050604179391381364,
+          -0.08888841606551369,
+          -0.0463427348903656
+        ],
+        [
+          -0.05060402823634433,
+          -0.08888856722093293,
+          -0.0463427348903656
+        ]
+      ],
+      "world_contact_points": [
+        [
+          -0.07350214468015623,
+          -0.07121827236491779,
+          -0.04620581573364437
+        ],
+        [
+          -0.07350229091543369,
+          -0.0712180311947858,
+          -0.04620580953992971
+        ],
+        [
+          -0.07350213649253731,
+          -0.07121826786921902,
+          -0.046205809292450085
+        ],
+        [
+          -0.0735022909154337,
+          -0.07121803119478577,
+          -0.04620580953992971
+        ],
+        [
+          -0.07350214468015623,
+          -0.07121827236491779,
+          -0.04620581573364437
+        ],
+        [
+          -0.07350203373155181,
+          -0.07121845531506009,
+          -0.04620580908626491
+        ],
+        [
+          -0.07350213649253731,
+          -0.07121826786921902,
+          -0.046205809292450085
+        ],
+        [
+          -0.07350203373155181,
+          -0.07121845531506009,
+          -0.04620580908626491
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler2",
+      "moving": "coupler_2_coupler_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_solid1__solid1_collision",
+        "part_1_17hs19_2004s1_collision_2",
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "initial_surface_intersections_excluded": []
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_17hs19_2004s1_collision",
+        "part_1_solid1__solid1_collision",
+        "part_1_part_1_collision",
+        "part_1_solid1__solid1__2_collision",
+        "part_1_17hs19_2004s1_collision_2",
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_coupler_collision",
+      "initial_surface_intersections_excluded": [
+        "part_1_17hs19_2004s1_collision_2"
+      ]
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_coupler_collision",
+      "base": "part_1_solid1__solid1__2_collision",
+      "clear_deg": -28.326265335083008,
+      "intersect_deg": -28.326266288757324,
+      "q_rad": -0.49438661153549013,
+      "base_frame_contact_points": [
+        [
+          -0.020184911107213967,
+          0.03865078372254573,
+          -0.04602521049897569
+        ],
+        [
+          -0.02018510439885649,
+          0.03865072277784199,
+          -0.046025201662969584
+        ],
+        [
+          -0.020184908819134595,
+          0.03865077518332637,
+          -0.046025201662969584
+        ],
+        [
+          -0.020185104398856492,
+          0.03865072277784199,
+          -0.046025201662969584
+        ],
+        [
+          -0.020184911107213967,
+          0.03865078372254573,
+          -0.04602521049897569
+        ],
+        [
+          -0.020184443262356484,
+          0.03865093123366346,
+          -0.046025201662969584
+        ],
+        [
+          -0.020184908819134595,
+          0.03865077518332637,
+          -0.046025201662969584
+        ],
+        [
+          -0.020184443262356487,
+          0.03865093123366346,
+          -0.046025201662969584
+        ]
+      ],
+      "world_contact_points": [
+        [
+          -0.008573726694903484,
+          0.04269382959192511,
+          -0.04607995058140706
+        ],
+        [
+          -0.008573929315333366,
+          0.042693825245352,
+          -0.046079941633799394
+        ],
+        [
+          -0.00857372688587165,
+          0.042693820765889415,
+          -0.04607994173306239
+        ],
+        [
+          -0.00857392931533337,
+          0.042693825245352,
+          -0.046079941633799394
+        ],
+        [
+          -0.008573726694903484,
+          0.04269382959192511,
+          -0.04607995058140706
+        ],
+        [
+          -0.008573236254817207,
+          0.042693840154287094,
+          -0.04607994201555552
+        ],
+        [
+          -0.00857372688587165,
+          0.042693820765889415,
+          -0.04607994173306239
+        ],
+        [
+          -0.00857323625481721,
+          0.042693840154287094,
+          -0.04607994201555552
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_coupler_collision",
+      "base": "part_1_part_1_collision",
+      "clear_deg": -34.6539945602417,
+      "intersect_deg": -34.653995513916016,
+      "q_rad": -0.604826320689179,
+      "base_frame_contact_points": [
+        [
+          -0.01874684300458222,
+          0.03328384621776286,
+          -0.0463427348903656
+        ],
+        [
+          -0.01874705687602928,
+          0.033283788911020275,
+          -0.0463427348903656
+        ],
+        [
+          -0.018746845506615383,
+          0.0332838555554678,
+          -0.04634274157271116
+        ],
+        [
+          -0.018747056876029282,
+          0.03328378891102027,
+          -0.0463427348903656
+        ],
+        [
+          -0.01874684300458222,
+          0.03328384621776286,
+          -0.0463427348903656
+        ],
+        [
+          -0.018746566920297164,
+          0.033283943393300736,
+          -0.0463427348903656
+        ],
+        [
+          -0.018746845506615383,
+          0.0332838555554678,
+          -0.04634274157271116
+        ],
+        [
+          -0.018746566920297154,
+          0.03328394339330074,
+          -0.0463427348903656
+        ]
+      ],
+      "world_contact_points": [
+        [
+          -0.008696809942022364,
+          0.037138491878050135,
+          -0.046389713694537864
+        ],
+        [
+          -0.008697031303835775,
+          0.03713849677645748,
+          -0.046389713585991234
+        ],
+        [
+          -0.008696809731644554,
+          0.03713850153351999,
+          -0.04638972039037902
+        ],
+        [
+          -0.00869703130383578,
+          0.037138496776457475,
+          -0.046389713585991234
+        ],
+        [
+          -0.008696809942022364,
+          0.037138491878050135,
+          -0.046389713694537864
+        ],
+        [
+          -0.00869651768992632,
+          0.037138507824823176,
+          -0.0463897138689029
+        ],
+        [
+          -0.008696809731644554,
+          0.03713850153351999,
+          -0.04638972039037902
+        ],
+        [
+          -0.008696517689926308,
+          0.03713850782482318,
+          -0.0463897138689029
+        ]
+      ],
+      "triangle_pairs_at_onset_plus_1e-5deg": 4
+    },
+    {
+      "joint": "coupler3",
+      "moving": "coupler_3_coupler_collision",
+      "no_surface_intersection_through_deg": -36.0,
+      "pairs": [
+        "part_1_17hs19_2004s1_collision",
+        "part_1_solid1__solid1_collision",
+        "part_1_17hs19_2004s1_collision_3"
+      ]
+    }
+  ]
+}

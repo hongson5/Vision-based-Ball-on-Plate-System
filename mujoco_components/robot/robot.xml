@@ -1,0 +1,254 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/8e2e12799c0f49f2feceb777/w/cc7897e1f200de1cc5deb3a8/e/8bd6fac3aadaf8aea2dd100a -->
+<mujoco model="robot">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="robot">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="50" dampratio="1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <!-- These meshes participate in physical contact. -->
+        <geom group="3" contype="1" conaffinity="1"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link part_1 -->
+    <!-- Align the edge-based plate frame with world at qpos0; world stays fixed. -->
+    <body name="part_1" pos="0 0 0" quat="0.989940020741528 -0.000722690387987 0.000159867510103 -0.141485714809815" childclass="robot">
+      <inertial pos="0.000452761823366 -0.0368593575346 -0.0583286334742" quat="-0.254551900153 0.658542071249 0.257338390625 0.659774676108" mass="0.5" diaginertia="0.00164152202191 0.00106414940748 0.00105927846148"/>
+      <!-- Part 17hs19_2004s1 -->
+      <geom type="mesh" class="visual" pos="-0.0443087 -0.0639394 -0.0249927" quat="0.653281 -0.653281 -0.270598 0.270598" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <geom name="part_1_17hs19_2004s1_collision" type="mesh" class="collision" pos="-0.0443087 -0.0639394 -0.0249927" quat="0.653281 -0.653281 -0.270598 0.270598" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <!-- Part solid1__solid1 -->
+      <geom type="mesh" class="visual" pos="0.000592564 -0.0369987 -0.0873002" quat="1 -0 -0 -0" mesh="solid1__solid1" material="solid1__solid1_material"/>
+      <geom name="part_1_solid1__solid1_collision" type="mesh" class="collision" pos="0.000592564 -0.0369987 -0.0873002" quat="1 -0 -0 -0" mesh="solid1__solid1" material="solid1__solid1_material"/>
+      <!-- Part part_1 -->
+      <geom type="mesh" class="visual" pos="0.000592564 -0.0369987 -0.0879629" quat="1 -0 -0 -0" mesh="part_1" material="part_1_material"/>
+      <geom name="part_1_part_1_collision" type="mesh" class="collision" pos="0.000592564 -0.0369987 -0.0879629" quat="1 -0 -0 -0" mesh="part_1" material="part_1_material"/>
+      <!-- Part solid1__solid1_2 -->
+      <geom type="mesh" class="visual" pos="0.000592564 -0.0369987 -0.0873002" quat="1 -0 -0 -0" mesh="solid1__solid1__2" material="solid1__solid1__2_material"/>
+      <geom name="part_1_solid1__solid1__2_collision" type="mesh" class="collision" pos="0.000592564 -0.0369987 -0.0873002" quat="1 -0 -0 -0" mesh="solid1__solid1__2" material="solid1__solid1__2_material"/>
+      <!-- Part 17hs19_2004s1_2 -->
+      <geom type="mesh" class="visual" pos="-0.000288186 0.0153574 -0.0249927" quat="0.560986 -0.560986 0.430459 -0.430459" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <geom name="part_1_17hs19_2004s1_collision_2" type="mesh" class="collision" pos="-0.000288186 0.0153574 -0.0249927" quat="0.560986 -0.560986 0.430459 -0.430459" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <!-- Part 17hs19_2004s1_3 -->
+      <geom type="mesh" class="visual" pos="0.0463746 -0.0624139 -0.0249927" quat="0.092296 -0.092296 -0.701057 0.701057" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <geom name="part_1_17hs19_2004s1_collision_3" type="mesh" class="collision" pos="0.0463746 -0.0624139 -0.0249927" quat="0.092296 -0.092296 -0.701057 0.701057" mesh="17hs19_2004s1" material="17hs19_2004s1_material"/>
+      <!-- Each fixed motor is modeled as a 500 g mass attached to the base. -->
+      <body name="motor1_mass" pos="-0.0443087 -0.0639394 -0.0249927" quat="0.653281 -0.653281 -0.270598 0.270598">
+        <inertial pos="0 -0.000409 0.023965" quat="0.9988456 0.0480343 0 0" mass="0.5" diaginertia="0.0001705 0.0001705 0.0001491"/>
+      </body>
+      <body name="motor2_mass" pos="-0.000288186 0.0153574 -0.0249927" quat="0.560986 -0.560986 0.430459 -0.430459">
+        <inertial pos="0 -0.000409 0.023965" quat="0.9988456 0.0480343 0 0" mass="0.5" diaginertia="0.0001705 0.0001705 0.0001491"/>
+      </body>
+      <body name="motor3_mass" pos="0.0463746 -0.0624139 -0.0249927" quat="0.092296 -0.092296 -0.701057 0.701057">
+        <inertial pos="0 -0.000409 0.023965" quat="0.9988456 0.0480343 0 0" mass="0.5" diaginertia="0.0001705 0.0001705 0.0001491"/>
+      </body>
+      <!-- Link coupler -->
+      <body name="coupler" pos="0.050614 -0.0465921 -0.0249927" quat="0.430459 0.560986 0.430459 -0.560986">
+        <!-- Joint from part_1 to coupler -->
+        <!-- Lifted-zero coordinates: q = contact-zero angle - 30 deg; base contact = -30 deg. CAD pose stays unchanged. -->
+        <joint axis="0 0 1" name="coupler1" type="hinge" ref="-0.02859456036126251" range="-0.5235987755982988 1.0471975511965976"/>
+        <inertial pos="1.73448921226e-05 0.0378590600011 0.000542257099999" quat="0.493535076724 0.506326658442 -0.505602334181 0.494391264754" mass="0.005" diaginertia="2.66932293575e-06 2.55615286711e-06 1.53438390567e-07"/>
+        <!-- Part 4668k286_permanently_lubricated_stainless_steel_ball_bearing -->
+        <geom type="mesh" class="visual" pos="0 0.054 0.001" quat="1 -0 0 -0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <geom name="coupler_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision" type="mesh" class="collision" pos="0 0.054 0.001" quat="1 -0 0 -0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <!-- Part coupler -->
+        <geom type="mesh" class="visual" pos="-0.0139435 -0.0165043 -0.0315" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+        <geom name="coupler_coupler_collision" type="mesh" class="collision" pos="-0.0139435 -0.0165043 -0.0315" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+      </body>
+      <!-- Link coupler_2 -->
+      <body name="coupler_2" pos="-0.0300322 -0.0782159 -0.0249927" quat="0.270241 -0.653134 0.270955 0.653429">
+        <!-- Joint from part_1 to coupler_2 -->
+        <joint axis="0 0 1" name="coupler2" type="hinge" ref="-0.028121283346041803" range="-0.5235987755982988 1.0471975511965976"/>
+        <inertial pos="1.73448918362e-05 0.0378590600011 0.00513194749101" quat="0.492799382408 0.507028957955 -0.506320101414 0.493670294222" mass="0.005" diaginertia="2.66969133715e-06 2.55652319544e-06 1.53440319958e-07"/>
+        <!-- Part 4668k286_permanently_lubricated_stainless_steel_ball_bearing_2 -->
+        <geom type="mesh" class="visual" pos="0 0.054 0.0055" quat="0 0 -1 0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <geom name="coupler_2_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision" type="mesh" class="collision" pos="0 0.054 0.0055" quat="0 0 -1 0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <!-- Part coupler_2 -->
+        <geom type="mesh" class="visual" pos="-0.0139435 -0.0165043 -0.027" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+        <geom name="coupler_2_coupler_collision" type="mesh" class="collision" pos="-0.0139435 -0.0165043 -0.027" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+      </body>
+      <!-- Link coupler_3 -->
+      <body name="coupler_3" pos="-0.0197902 0.0101318 -0.0249927" quat="0.701057 -0.092296 0.701057 0.092296">
+        <!-- Joint from part_1 to coupler_3 -->
+        <joint axis="0 0 1" name="coupler3" type="hinge" ref="-0.029212164062808688" range="-0.5235987755982988 1.0471975511965976"/>
+        <inertial pos="1.73422207168e-05 0.0378590626723 0.0050422571" quat="0.49353513654 0.506326772503 -0.505602227125 0.49439119771" mass="0.005" diaginertia="2.66932336929e-06 2.55615321198e-06 1.53438475357e-07"/>
+        <!-- Part 4668k286_permanently_lubricated_stainless_steel_ball_bearing_3 -->
+        <geom type="mesh" class="visual" pos="0 0.054 0.0055" quat="0.707107 -0 0 -0.707107" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <geom name="coupler_3_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision" type="mesh" class="collision" pos="0 0.054 0.0055" quat="0.707107 -0 0 -0.707107" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+        <!-- Part coupler_3 -->
+        <geom type="mesh" class="visual" pos="-0.0139435 -0.0165043 -0.027" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+        <geom name="coupler_3_coupler_collision" type="mesh" class="collision" pos="-0.0139435 -0.0165043 -0.027" quat="0 1 0 0" mesh="coupler" material="coupler_material"/>
+        <!-- Link part_7 -->
+        <body name="part_7" pos="-0 0.054 0.0055" quat="0.57943 -0 0 0.815022">
+          <!-- Joint from coupler_3 to part_7 -->
+          <joint axis="0 0 1" name="link1" type="hinge"/>
+          <inertial pos="2.425187703e-05 0.0347333734181 0.000518624958834" quat="0.705883672809 0.708312936335 -0.00457694310335 -0.00027617769575" mass="0.005" diaginertia="3.08563703466e-06 3.05452259189e-06 1.2090119825e-07"/>
+          <!-- Part solid1 -->
+          <geom type="mesh" class="visual" pos="0.002 0.082 0.0003" quat="0.707107 0 0.707107 -0" mesh="solid1" material="solid1_material"/>
+          <geom name="part_7_solid1_collision" type="mesh" class="collision" pos="0.002 0.082 0.0003" quat="0.707107 0 0.707107 -0" mesh="solid1" material="solid1_material"/>
+          <!-- Part part_8 -->
+          <geom type="mesh" class="visual" pos="-0 -0.06 -0.01445" quat="0 1 0 0" mesh="part_8" material="part_8_material"/>
+          <geom name="part_7_part_8_collision" type="mesh" class="collision" pos="-0 -0.06 -0.01445" quat="0 1 0 0" mesh="part_8" material="part_8_material"/>
+          <!-- Part part_7 -->
+          <geom type="mesh" class="visual" pos="-0 -0.06 -0.0152" quat="0 1 0 0" mesh="part_7" material="part_7_material"/>
+          <geom name="part_7_part_7_collision" type="mesh" class="collision" pos="-0 -0.06 -0.0152" quat="0 1 0 0" mesh="part_7" material="part_7_material"/>
+          <!-- Link solid1 -->
+          <body name="solid1" pos="0.002 0.082 0.0003" quat="0.403823 0.571309 0.416366 -0.580665">
+            <!-- Joint from part_7 to solid1 -->
+            <joint axis="0 0 1" name="rod3" type="ball"/>
+            <inertial pos="-0.000164000159342 -0.0795825247564 -0.00436066355601" quat="0.000266890198593 0.707106730879 0.000266692511298 0.707106730834" mass="0.02" diaginertia="7.41686781352e-05 4.49183295123e-05 2.96642874823e-05"/>
+            <!-- Part solid1_2 -->
+            <!-- X follows the long edge, Y the short edge, +Z the top normal. -->
+            <site name="plate_frame" pos="-0.000164 -0.079375 -0.009525" quat="0 0.000000091437331 0.999999999999996 0" group="5" type="box" size="0.012 0.012 0.001" rgba="1 0 1 0"/>
+            <geom type="mesh" class="visual" pos="-0.000164 -0.079375 -0" quat="0 -0.258819 0.965926 0" mesh="solid1__2" material="solid1__2_material"/>
+            <geom name="plate_surface_collision" type="mesh" class="collision" pos="-0.000164 -0.079375 -0" quat="0 -0.258819 0.965926 0" mesh="solid1__2" material="solid1__2_material"/>
+            <!-- Part part_1_2 -->
+            <geom type="mesh" class="visual" pos="-0.0726548 -0.112567 -0" quat="0.353553 0.612372 -0.353553 0.612372" mesh="part_1__2" material="part_1__2_material"/>
+            <geom name="solid1_part_1__2_collision" type="mesh" class="collision" pos="-0.0726548 -0.112567 -0" quat="0.353553 0.612372 -0.353553 0.612372" mesh="part_1__2" material="part_1__2_material"/>
+            <!-- Part part_1_3 -->
+            <geom type="mesh" class="visual" pos="0.007336 -0 0" quat="0 0.707107 0 -0.707107" mesh="part_1__2" material="part_1__2_material"/>
+            <geom name="solid1_part_1__2_collision_2" type="mesh" class="collision" pos="0.007336 -0 0" quat="0 0.707107 0 -0.707107" mesh="part_1__2" material="part_1__2_material"/>
+            <!-- Part solid1_3 -->
+            <geom type="mesh" class="visual" pos="0.0684948 -0.119205 -0" quat="0.612372 -0.612372 -0.353553 0.353553" mesh="solid1__3" material="solid1__3_material"/>
+            <geom name="solid1_solid1__3_collision" type="mesh" class="collision" pos="0.0684948 -0.119205 -0" quat="0.612372 -0.612372 -0.353553 0.353553" mesh="solid1__3" material="solid1__3_material"/>
+            <!-- Part solid1_4 -->
+            <geom type="mesh" class="visual" pos="-0.0689868 -0.11892 -0" quat="0.612372 0.612372 -0.353553 -0.353553" mesh="solid1__3" material="solid1__3_material"/>
+            <geom name="solid1_solid1__3_collision_2" type="mesh" class="collision" pos="-0.0689868 -0.11892 -0" quat="0.612372 0.612372 -0.353553 -0.353553" mesh="solid1__3" material="solid1__3_material"/>
+            <!-- Part part_1_4 -->
+            <geom type="mesh" class="visual" pos="0.0648268 -0.125558 -0" quat="0.183013 0.183013 0.683013 0.683013" mesh="part_1__2" material="part_1__2_material"/>
+            <geom name="solid1_part_1__2_collision_3" type="mesh" class="collision" pos="0.0648268 -0.125558 -0" quat="0.183013 0.183013 0.683013 0.683013" mesh="part_1__2" material="part_1__2_material"/>
+            <!-- Part solid1_5 -->
+            <geom type="mesh" class="visual" pos="-0 -0 -0" quat="1 0 0 -0" mesh="solid1__3" material="solid1__3_material"/>
+            <geom name="solid1_solid1__3_collision_3" type="mesh" class="collision" pos="-0 -0 -0" quat="1 0 0 -0" mesh="solid1__3" material="solid1__3_material"/>
+            <!-- Link part_7_2 -->
+            <body name="part_7_2" pos="-0.0689868 -0.11892 -0" quat="0.612372 -0.612372 0.353553 -0.353553">
+              <!-- Joint from solid1 to part_7_2 -->
+              <joint axis="0 0 1" name="rod1" type="ball"/>
+              <inertial pos="0.000592046053643 -0.0452174705788 -0.0138956316307" quat="0.40317865787 0.569387436461 -0.582532182558 0.417014596055" mass="0.005" diaginertia="3.08562771067e-06 3.05451291664e-06 1.20901296139e-07"/>
+              <!-- Part solid1_6 -->
+              <geom type="mesh" class="visual" pos="-0 -0 -0" quat="0.0107797 -0.00258953 0.985516 0.16922" mesh="solid1" material="solid1_material"/>
+              <geom name="part_7_2_solid1_collision" type="mesh" class="collision" pos="-0 -0 -0" quat="0.0107797 -0.00258953 0.985516 0.16922" mesh="solid1" material="solid1_material"/>
+              <!-- Part part_7_2 -->
+              <geom type="mesh" class="visual" pos="-0.0142941 -0.134555 -0.0458125" quat="0.117826 -0.704487 -0.121488 0.689243" mesh="part_7" material="part_7_material"/>
+              <geom name="part_7_2_part_7_collision" type="mesh" class="collision" pos="-0.0142941 -0.134555 -0.0458125" quat="0.117826 -0.704487 -0.121488 0.689243" mesh="part_7" material="part_7_material"/>
+              <!-- Part part_8_2 -->
+              <geom type="mesh" class="visual" pos="-0.0135443 -0.134554 -0.0457959" quat="0.117826 -0.704487 -0.121488 0.689243" mesh="part_8" material="part_8_material"/>
+              <geom name="part_7_2_part_8_collision" type="mesh" class="collision" pos="-0.0135443 -0.134554 -0.0457959" quat="0.117826 -0.704487 -0.121488 0.689243" mesh="part_8" material="part_8_material"/>
+              <!-- Link coupler_4 -->
+              <body name="coupler_4" pos="0.000377023 -0.0779703 -0.0254672" quat="0.117826 -0.704487 -0.121488 0.689243">
+                <!-- Joint from part_7_2 to coupler_4 -->
+                <joint axis="0 0 1" name="link3" type="hinge"/>
+                <inertial pos="-0.0152235695919 -0.00536400172875 0.000457742900001" quat="-0.117534007369 0.705323413544 0.120496021663 0.688611173436" mass="0.005" diaginertia="2.66932174938e-06 2.55615168082e-06 1.5343839013e-07"/>
+                <!-- Part 4668k286_permanently_lubricated_stainless_steel_ball_bearing_4 -->
+                <geom type="mesh" class="visual" pos="-0 -0 -0" quat="0 0.577349 0.816498 -0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+                <geom name="coupler_4_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision" type="mesh" class="collision" pos="-0 -0 -0" quat="0 0.577349 0.816498 -0" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+                <!-- Part coupler_4 -->
+                <geom type="mesh" class="visual" pos="-0.0618241 -0.0366477 0.0325" quat="0.577349 0 0 0.816498" mesh="coupler" material="coupler_material"/>
+                <geom name="coupler_4_coupler_collision" type="mesh" class="collision" pos="-0.0618241 -0.0366477 0.0325" quat="0.577349 0 0 0.816498" mesh="coupler" material="coupler_material"/>
+              </body>
+            </body>
+            <!-- Link part_7_3 -->
+            <body name="part_7_3" pos="0.0684948 -0.119205 -0" quat="0.612372 0.612372 0.353553 0.353553">
+              <!-- Joint from solid1 to part_7_3 -->
+              <joint axis="0 0 1" name="rod2" type="ball"/>
+              <inertial pos="0.000282261547743 0.04513416112 0.0141720178704" quat="0.413325567415 0.583842971444 -0.570559175395 0.403424822475" mass="0.005" diaginertia="3.09663426968e-06 3.054581734e-06 1.31840966264e-07"/>
+              <!-- Part solid1_7 -->
+              <geom type="mesh" class="visual" pos="0 0 0" quat="0.00142957 0.0109799 -0.172172 0.985005" mesh="solid1" material="solid1_material"/>
+              <geom name="part_7_3_solid1_collision" type="mesh" class="collision" pos="0 0 0" quat="0.00142957 0.0109799 -0.172172 0.985005" mesh="solid1" material="solid1_material"/>
+              <!-- Part part_8_3 -->
+              <geom type="mesh" class="visual" pos="-0.0146017 0.134244 0.0466211" quat="0.704267 0.120733 -0.68874 -0.122755" mesh="part_8" material="part_8_material"/>
+              <geom name="part_7_3_part_8_collision" type="mesh" class="collision" pos="-0.0146017 0.134244 0.0466211" quat="0.704267 0.120733 -0.68874 -0.122755" mesh="part_8" material="part_8_material"/>
+              <!-- Part part_7_3 -->
+              <geom type="mesh" class="visual" pos="-0.0146017 0.134244 0.0466211" quat="0.704267 0.120733 -0.68874 -0.122755" mesh="part_7" material="part_7_material"/>
+              <geom name="part_7_3_part_7_collision" type="mesh" class="collision" pos="-0.0146017 0.134244 0.0466211" quat="0.704267 0.120733 -0.68874 -0.122755" mesh="part_7" material="part_7_material"/>
+              <!-- Link coupler_5 -->
+              <body name="coupler_5" pos="0.000198762 0.0778163 0.0259359" quat="0.704267 0.120733 -0.68874 -0.122755">
+                <!-- Joint from part_7_3 to coupler_5 -->
+                <joint axis="0 0 1" name="link2" type="hinge"/>
+                <inertial pos="-0.0152018550497 -0.00542516453868 0.000368052508991" quat="-0.118731841965 0.706067181628 0.122096476571 0.687360411385" mass="0.005" diaginertia="2.66968874903e-06 2.55652060817e-06 1.53440320009e-07"/>
+                <!-- Part 4668k286_permanently_lubricated_stainless_steel_ball_bearing_5 -->
+                <geom type="mesh" class="visual" pos="-0 -0 -0" quat="0.817657 -0 0 -0.575706" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+                <geom name="coupler_5_4668k286_permanently_lubricated_stainless_steel_ball_bearing_collision" type="mesh" class="collision" pos="-0 -0 -0" quat="0.817657 -0 0 -0.575706" mesh="4668k286_permanently_lubricated_stainless_steel_ball_bearing" material="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material"/>
+                <!-- Part coupler_5 -->
+                <geom type="mesh" class="visual" pos="-0.0616762 -0.036896 0.0325" quat="0.575706 0 0 0.817657" mesh="coupler" material="coupler_material"/>
+                <geom name="coupler_5_coupler_collision" type="mesh" class="collision" pos="-0.0616762 -0.036896 0.0325" quat="0.575706 0 0 0.817657" mesh="coupler" material="coupler_material"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="part_8.stl"/>
+    <mesh file="4668k286_permanently_lubricated_stainless_steel_ball_bearing.stl"/>
+    <mesh file="part_1.stl"/>
+    <mesh file="part_1__2.stl"/>
+    <mesh file="solid1__solid1__2.stl"/>
+    <mesh file="solid1__3.stl"/>
+    <mesh file="solid1.stl"/>
+    <mesh file="17hs19_2004s1.stl"/>
+    <mesh file="solid1__2.stl"/>
+    <mesh file="coupler.stl"/>
+    <mesh file="part_7.stl"/>
+    <mesh file="solid1__solid1.stl"/>
+    <material name="17hs19_2004s1_material" rgba="1 1 1 1"/>
+    <material name="solid1__solid1_material" rgba="0.254902 0.368627 0.894118 1"/>
+    <material name="part_1_material" rgba="0.678431 0.709804 0.741176 1"/>
+    <material name="solid1__solid1__2_material" rgba="0.929412 0.960784 0.254902 1"/>
+    <material name="4668k286_permanently_lubricated_stainless_steel_ball_bearing_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="coupler_material" rgba="0.678431 0.709804 0.741176 1"/>
+    <material name="solid1_material" rgba="0.360784 0.360784 0.360784 1"/>
+    <material name="part_8_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="part_7_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="solid1__2_material" rgba="0.74902 0.74902 0.74902 1"/>
+    <material name="part_1__2_material" rgba="0.678431 0.709804 0.741176 1"/>
+    <material name="solid1__3_material" rgba="0.796078 0.603922 0.231373 1"/>
+  </asset>
+  <actuator>
+    <position class="robot" name="coupler1" joint="coupler1" inheritrange="1"/>
+    <position class="robot" name="coupler2" joint="coupler2" inheritrange="1"/>
+    <position class="robot" name="coupler3" joint="coupler3" inheritrange="1"/>
+  </actuator>
+  <!-- Keep collision disabled only for parts mated at a joint or welded to
+       close a kinematic loop. All other body pairs self-collide. -->
+  <contact>
+    <exclude body1="part_1" body2="coupler"/>
+    <exclude body1="part_1" body2="coupler_2"/>
+    <exclude body1="part_1" body2="coupler_3"/>
+    <exclude body1="coupler" body2="coupler_4"/>
+    <exclude body1="coupler_2" body2="coupler_5"/>
+    <exclude body1="coupler_3" body2="part_7"/>
+    <exclude body1="part_7" body2="solid1"/>
+    <exclude body1="solid1" body2="part_7_2"/>
+    <exclude body1="solid1" body2="part_7_3"/>
+    <exclude body1="part_7_2" body2="coupler_4"/>
+    <exclude body1="part_7_3" body2="coupler_5"/>
+    <!-- Welded couplers represent the same rigid link, so these pairs are
+         equivalents of existing joint neighbors, not arbitrary exclusions. -->
+    <exclude body1="part_1" body2="coupler_4"/>
+    <exclude body1="part_1" body2="coupler_5"/>
+    <exclude body1="coupler" body2="part_7_2"/>
+    <exclude body1="coupler_2" body2="part_7_3"/>
+  </contact>
+  <!--
+    The assembly contains two closed kinematic loops. MJCF bodies form a
+    tree, so the Onshape export leaves the two rigid loop-closing couplers
+    disconnected unless they are expressed as equality constraints.
+  -->
+  <equality>
+    <weld name="coupler1_to_link3" body1="coupler" body2="coupler_4"
+             relpose="0.000000001 0.053999751 0.000999613 0.000000928 0.577348652 0.816497724 -0.000000479"
+             solref="-10000 -100" solimp="0.99 0.999 0.0001"/>
+    <weld name="coupler2_to_link2" body1="coupler_2" body2="coupler_5"
+             relpose="-0.000000200 0.054000416 0.005499659 0.000000894 0.575705194 0.817657342 0.000000063"
+             solref="-10000 -100" solimp="0.99 0.999 0.0001"/>
+  </equality>
+</mujoco>
