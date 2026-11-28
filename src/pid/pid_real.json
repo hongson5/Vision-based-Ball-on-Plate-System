@@ -1,0 +1,17 @@
+{
+  "calibration": "camera_calibration_provisional.json",
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "plate_height": 0.07,
+  "kp": 10.1,
+  "ki": 1.76,
+  "kd": 2.0,
+  "max_tilt_deg": 10.0,
+  "tilt_sign": -1,
+  "ball_color": "yellow",
+  "motor_vmax": 800,
+  "motor_accel": 4000,
+  "target_max_age": 0.15,
+  "motor_ttl_ms": 200
+}
