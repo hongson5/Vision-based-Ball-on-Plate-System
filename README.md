@@ -28,6 +28,8 @@ MuJoCo is used to support simulation and testing before experiments on the physi
 | `simulation` | Provides MuJoCo utilities for mechanism simulation, actuator motion, and collision checking. |
 | `command_to_motor` | Sends motor targets to the Monster8 controller and handles serial communication. |
 | `rl` | Trains and evaluates vision-based reinforcement learning policies. |
+| `mujoco_components`| Contains MuJoCo model definitions and assets for simulating the ball-on-plate mechanism. |
+|`3D_Model`| Contains CAD models and mechanical design files for the physical platform. |
 
 ## OnShape
 [OnShape Model](https://cad.onshape.com/documents/8e2e12799c0f49f2feceb777/w/cc7897e1f200de1cc5deb3a8/e/8bd6fac3aadaf8aea2dd100a)              
