@@ -45,7 +45,7 @@ MuJoCo is used to support simulation and testing before experiments on the physi
 | Camera | EMEET C100 4K | 1 |
 | Controller | MKS Monster8 v2 | 1 |
 
-## Reinforcement Trainging
+## Reinforcement Training
 
 https://github.com/user-attachments/assets/44a4a48a-e1e3-4164-83ed-8f5c714c06ff
 
