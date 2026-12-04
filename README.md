@@ -43,7 +43,7 @@ MuJoCo is used to support simulation and testing before experiments on the physi
 | Motor driver | MKS SERVO42C | 3 |
 | Stepper motor | NEMA17 | 3 |
 | Camera | EMEET C100 4K | 1 |
-| Controller | MKS Monster8 v2 | 1 |
+| Controller Board | MKS Monster8 v2 | 1 |
 
 ## Reinforcement Training
 
